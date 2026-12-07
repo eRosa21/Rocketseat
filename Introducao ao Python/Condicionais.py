@@ -2,7 +2,7 @@
 
 ## if
 
-idade = 11
+idade = int(input("Qual a sua idade? "))
 
 if idade >= 18:
     print("Você é maior de idade")
@@ -16,3 +16,6 @@ else:
 
 mensagem = "Pode tirar habilitação" if idade >= 18 else "Você não pode tirar habilitação"
 print (mensagem)
+
+
+
