@@ -1,10 +1,10 @@
+##FOR
+
 lista = [1,2,3,4,5]
 
 print("\nEXEMPLO DE FOR COM LISTA")
 for elemento in lista:
     print(elemento)
-
-
 
 tupla = (6,7,8,9,10)
 
@@ -47,4 +47,7 @@ print (lista)
 lista_enumerate = ["a", "b","c", "d"]
 for indice, valor in enumerate(lista_enumerate):
     print(f"{indice}: {valor}")
-    
+
+
+
+#WHILE
