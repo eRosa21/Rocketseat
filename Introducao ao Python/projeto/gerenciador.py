@@ -11,13 +11,29 @@ def ver_tarefas(lista_tarefas):
    for indice, tarefa in enumerate(lista_tarefas, start=1):
        status = "Concluida" if tarefa["completada"] else "Pendente"
        nome_tarefa = tarefa["nome"]
-       print(f"{indice}. [{status}] {nome_tarefa} ")
+       descrição = tarefa["descrição"]
+       print(f"{indice}. [{status}] {nome_tarefa} - Descrição: {descrição}")
+       return
+
+def atualizar_tarefa(lista_tarefas, indice_tarefa):
+    indice = indice_tarefa - 1
+
+    if indice < 0 or indice >= len(lista_tarefas):
+        print("Índice inválido.")
+        return
+
+    novo_nome = input("Digite o novo nome da tarefa:")
+    nova_descricao = input("Digite a nova descrição da tarefa:")
+
+    lista_tarefas[indice]["nome"] = novo_nome
+    lista_tarefas[indice]["descrição"] = nova_descricao
+    print(f"Tarefa {indice_tarefa} atualizada.")
 
 lista_tarefas = []
 
 
 while True:
-    print("MENU GERENCIADOR DE LISTA DE TAREFAS")
+    print("\nMENU GERENCIADOR DE LISTA DE TAREFAS")
     print("1 - Adicionar tarefa")
     print("2 - Listar tarefa")
     print("3 - Atualizar tarefa")
@@ -33,9 +49,16 @@ while True:
         completada = False
         add_tarefa(lista_tarefas, nome_tarefa, descricao_tarefa,completada)
 
-    elif escolha =="2":
-    
+    elif escolha == "2":
         ver_tarefas(lista_tarefas)
+
+    elif escolha == "3":
+        if not lista_tarefas:
+            print("Cadastre tarefas em sua lista para atualizá-las")
+        else:
+            ver_tarefas(lista_tarefas)
+            indice_tarefa = int(input("Digite o numero da tarefa que será atualizada:"))
+            atualizar_tarefa(lista_tarefas, indice_tarefa)
 
     elif escolha == "6":
         break
