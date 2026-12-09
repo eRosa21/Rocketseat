@@ -29,6 +29,17 @@ def atualizar_tarefa(lista_tarefas, indice_tarefa):
     lista_tarefas[indice]["descrição"] = nova_descricao
     print(f"Tarefa {indice_tarefa} atualizada.")
 
+def completar_tarefa(lista_tarefas,indice_tarefa):
+    indice = indice_tarefa - 1 
+    if indice < 0 or indice >= len(lista_tarefas):
+        print("Índice inválido.")
+        return
+
+    lista_tarefas[indice]["completada"] = True
+    print(f"Tarefa {indice_tarefa} marcada como concluída.")
+
+    return
+
 lista_tarefas = []
 
 
@@ -59,6 +70,9 @@ while True:
             ver_tarefas(lista_tarefas)
             indice_tarefa = int(input("Digite o numero da tarefa que será atualizada:"))
             atualizar_tarefa(lista_tarefas, indice_tarefa)
+    elif escolha == "4":
+        indice_tarefa = int(input("Digite o numero da tarefa que será completada:"))
+        completar_tarefa(lista_tarefas, indice_tarefa)
 
     elif escolha == "6":
         break
