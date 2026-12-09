@@ -40,6 +40,16 @@ def completar_tarefa(lista_tarefas,indice_tarefa):
 
     return
 
+def deletar_tarefa_completadas(lista_tarefas):
+    for tarefa in lista_tarefas.copy():
+        if tarefa["completada"]:
+            lista_tarefas.remove(tarefa)
+
+    print("Tarefas completadas foram deletadas. Nova lista de tarefas:")
+    ver_tarefas(lista_tarefas)
+
+    return
+
 lista_tarefas = []
 
 
@@ -73,6 +83,9 @@ while True:
     elif escolha == "4":
         indice_tarefa = int(input("Digite o numero da tarefa que será completada:"))
         completar_tarefa(lista_tarefas, indice_tarefa)
+
+    elif escolha == "5":
+        deletar_tarefa_completadas(lista_tarefas)
 
     elif escolha == "6":
         break
