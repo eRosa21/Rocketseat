@@ -1,5 +1,5 @@
 def add_tarefa(lista_tarefas, nome_tarefa,descricao_tarefa, completada):
-    tarefa = {"nome": nome_tarefa, "descrição": descricao_tarefa, "completada": False,}
+    tarefa = {"nome": nome_tarefa, "descrição": descricao_tarefa, "completada": False}
     lista_tarefas.append(tarefa)
     return
 
