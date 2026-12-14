@@ -38,7 +38,25 @@ class Inimigo(Personagem):
     def exibir(self):
         return f"{super().exibir()} \n Tipo: {self.get_tipo()}"
 
-heroi = Heroi(nome ="Heroi", vida = "50", nivel = "2", habilidade= "Atirar queijo pelas mãos")
-print(heroi.exibir())
-inimigo = Inimigo (nome ="Chupisco", vida = "30", nivel = "5", tipo= "Noturno")
-print(inimigo.exibir())
+class Jogo():
+    #""Classe orquestradora do jogo""
+     def __init__(self):
+          self.heroi = Heroi(nome ="Heroi", vida = 50, nivel = "2", habilidade= "Atirar queijo pelas mãos")
+          self.inimigo = Inimigo (nome ="Chupisco", vida = 30, nivel = "5", tipo= "Noturno")
+          
+     
+     def iniciar_batalha(self):
+        ##"Inicio da gestão da batalha"
+        print("Iniciando batalha")
+        while self.heroi.get_vida() > 0 and self.inimigo.get_vida() >0:
+             print("\n Informações")
+             print(self.heroi.exibir())
+             print(self.inimigo.exibir())
+
+             input("\nPressione Enter para atacar")
+             escolha = input("\n Escolha: \n1 - Ataque Normal \n2- Ataque Especial")         
+            
+
+
+jogo = Jogo()
+jogo.iniciar_batalha()
