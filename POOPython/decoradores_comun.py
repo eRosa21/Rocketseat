@@ -40,3 +40,13 @@ class Carros:
 config1= "Toyota, Corolla, 2022"
 carro1 = Carros.criar_carro(config1)
 print(f"Marca:{carro1.marca} \nModelo: {carro1.modelo}\nAno:{carro1.ano}")
+
+##EXEMPLO BIBLIOTECA
+
+class Matematica:
+    @staticmethod
+    def somar(a,b):
+        return a + b
+
+
+print(Matematica.somar(a = 10, b = 12))
