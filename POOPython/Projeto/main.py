@@ -15,6 +15,18 @@ class Personagem:
     
     def exibir(self):
         return f"Nome: {self.get_nome()} \n Vida: {self.get_vida()} \n Nivel: {self.get_nivel()}"
+    
+    def receber_ataque(self, dano):
+        self.__vida -= dano
+        if self.__vida < 0:
+            self.__vida = 0
+
+
+    def ataque(self, alvo):
+        dano = self.__nivel * 1.67
+        alvo.receber_ataque(dano)
+        print(f"{self.get_nome()} atacou {alvo.get_nome()} e tirou {dano} pontos de vida")
+        print(alvo.exibir())
 
 class Heroi(Personagem):
     def __init__(self, nome, vida, nivel, habilidade):
@@ -41,22 +53,33 @@ class Inimigo(Personagem):
 class Jogo():
     #""Classe orquestradora do jogo""
      def __init__(self):
-          self.heroi = Heroi(nome ="Heroi", vida = 50, nivel = "2", habilidade= "Atirar queijo pelas mãos")
-          self.inimigo = Inimigo (nome ="Chupisco", vida = 30, nivel = "5", tipo= "Noturno")
+          self.heroi = Heroi(nome ="Heroi", vida = 50, nivel = 2, habilidade= "Atirar queijo pelas mãos")
+          self.inimigo = Inimigo (nome ="Chupisco", vida = 30, nivel = 5, tipo= "Noturno")
           
      
      def iniciar_batalha(self):
         ##"Inicio da gestão da batalha"
         print("Iniciando batalha")
         while self.heroi.get_vida() > 0 and self.inimigo.get_vida() >0:
-             print("\n Informações")
-             print(self.heroi.exibir())
-             print(self.inimigo.exibir())
+            print("\n Informações")
+            print(self.heroi.exibir())
+            print(self.inimigo.exibir())
 
-             input("\nPressione Enter para atacar")
-             escolha = input("\n Escolha: \n1 - Ataque Normal \n2- Ataque Especial")         
-            
-
-
+            input("\nPressione Enter para atacar")
+            escolha = input("\n Escolha: \n1 - Ataque Normal \n2- Ataque Especial \n ")
+            ##"Escolha do tipo do ataque"
+            if escolha == "1":
+                self.heroi.ataque(self.inimigo)
+                print("Inimigo atingido com ataque normal")
+            else:
+                print("Inválido")
+                
+            #  elif escolha == 2:
+            #     print("INIMIGO ALÉRGICO A QUEIJO, MORREU")   
+        if self.heroi.get_vida() > 0:            #       
+            print("Parabens por ganhar a batalha") 
+        else: 
+            print("Você foi derrotado")
+          
 jogo = Jogo()
 jogo.iniciar_batalha()
