@@ -1,3 +1,5 @@
+import random
+
 class Personagem:
     def __init__(self, nome, vida, nivel):
         self.__nome = nome
@@ -23,7 +25,7 @@ class Personagem:
 
 
     def ataque(self, alvo):
-        dano = self.__nivel * 1.67
+        dano = random.randint(self.get_nivel() * 3, self.get_nivel()*5)
         alvo.receber_ataque(dano)
         print(f"{self.get_nome()} atacou {alvo.get_nome()} e tirou {dano} pontos de vida")
         print(alvo.exibir())
@@ -40,7 +42,7 @@ class Heroi(Personagem):
             return f"{super().exibir()} \n Habilidade: {self.get_habilidade()}"
 
     def especial(self, alvo):
-        dano = self.get_nivel() * 5
+        dano = random.randint(self.get_nivel() * 6, self.get_nivel()* 7)
         alvo.receber_ataque(dano)
         print(f"{self.get_nome()} usou a habilidade especial {self.get_habilidade()} em {alvo.get_nome()} e causou {dano} de dano")
 
