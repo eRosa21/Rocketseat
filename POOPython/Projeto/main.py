@@ -39,6 +39,11 @@ class Heroi(Personagem):
     def exibir(self):
             return f"{super().exibir()} \n Habilidade: {self.get_habilidade()}"
 
+    def especial(self, alvo):
+        dano = self.get_nivel() * 5
+        alvo.receber_ataque(dano)
+        print(f"{self.get_nome()} usou a habilidade especial {self.get_habilidade()} em {alvo.get_nome()} e causou {dano} de dano")
+
 class Inimigo(Personagem):
     def __init__(self, nome, vida, nivel, tipo):
           super().__init__(nome, vida, nivel)
@@ -54,7 +59,7 @@ class Jogo():
     #""Classe orquestradora do jogo""
      def __init__(self):
           self.heroi = Heroi(nome ="Heroi", vida = 50, nivel = 2, habilidade= "Atirar queijo pelas mãos")
-          self.inimigo = Inimigo (nome ="Chupisco", vida = 30, nivel = 5, tipo= "Noturno")
+          self.inimigo = Inimigo (nome ="Chupisco", vida = 55, nivel = 5, tipo= "Noturno")
           
      
      def iniciar_batalha(self):
@@ -71,12 +76,15 @@ class Jogo():
             if escolha == "1":
                 self.heroi.ataque(self.inimigo)
                 print("Inimigo atingido com ataque normal")
+            elif escolha == "2":
+                self.heroi.especial(self.inimigo)
             else:
                 print("Inválido")
-                
-            #  elif escolha == 2:
-            #     print("INIMIGO ALÉRGICO A QUEIJO, MORREU")   
-        if self.heroi.get_vida() > 0:            #       
+
+            if self.inimigo.get_vida() > 0:
+                self.inimigo.ataque(self.heroi)
+              
+        if self.heroi.get_vida() > 0:              
             print("Parabens por ganhar a batalha") 
         else: 
             print("Você foi derrotado")
