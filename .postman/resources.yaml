@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: e2e57180-6bdd-41b6-89fe-ec3445bd12db
+
+localResources:
+  specs:
+    - ../postman/specs/API de Gerenciamento de Tarefas/1705517447273-attachment.x-yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/API de Gerenciamento de Tarefas/1705517447273-attachment.x-yaml: API de Gerenciamento de Tarefas

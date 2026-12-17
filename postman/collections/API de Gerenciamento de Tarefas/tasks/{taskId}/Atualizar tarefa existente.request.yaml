@@ -1,0 +1,53 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/tasks/:taskId"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: taskId
+    value: "3128"
+    disabled: false
+    description: ID da tarefa a ser atualizada
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "description": "string",
+      "completed": false
+    }
+  $type: |-
+    {
+      "description": "Dados da tarefa a serem atualizados",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ]
+    }
+settings: {}
+examples: ./.resources/Atualizar tarefa existente.resources/examples
+order: 1000

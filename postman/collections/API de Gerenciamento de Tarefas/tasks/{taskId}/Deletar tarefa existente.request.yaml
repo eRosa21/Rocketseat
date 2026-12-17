@@ -1,0 +1,27 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/tasks/:taskId"
+method: DELETE
+pathVariables:
+  - key: taskId
+    value: "3128"
+    disabled: false
+    description: ID da tarefa a ser deletada
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Deletar tarefa existente.resources/examples
+order: 2000

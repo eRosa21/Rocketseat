@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/tasks"
+  method: GET
+  headers:
+    Accept: application/json
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "tasks": [
+          {
+            "id": 8917,
+            "title": "string",
+            "description": "string",
+            "completed": false
+          },
+          {
+            "id": 5996,
+            "title": "string",
+            "description": "string",
+            "completed": false
+          }
+        ],
+        "total_tasks": 4173
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "completed": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "total_tasks": {
+            "type": "integer"
+          }
+        }
+      }
+order: 1000

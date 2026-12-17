@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"Teste","description":"string"}'
+settings: {}
+examples: ./.resources/Criar nova tarefa.resources/examples
+order: 2000

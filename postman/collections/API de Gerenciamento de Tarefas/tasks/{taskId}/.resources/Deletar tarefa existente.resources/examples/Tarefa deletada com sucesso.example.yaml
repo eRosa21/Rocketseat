@@ -1,0 +1,19 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/tasks/:taskId"
+  method: DELETE
+  pathVariables:
+    - key: taskId
+      value: "3128"
+      disabled: false
+      description: ID da tarefa a ser deletada
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

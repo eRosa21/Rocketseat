@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/tasks/:taskId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: taskId
+      value: "3128"
+      disabled: false
+      description: ID da tarefa a ser atualizada
+  body:
+    type: json
+    content: |-
+      {
+        "title": "string",
+        "description": "string",
+        "completed": false
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000
