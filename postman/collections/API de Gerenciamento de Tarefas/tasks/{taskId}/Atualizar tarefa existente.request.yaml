@@ -1,26 +1,9 @@
 $kind: http-request
 description: ""
-url: "{{baseUrl}}/tasks/:taskId"
+url: "{{baseUrl}}/tasks/1"
 method: PUT
 headers:
   Content-Type: application/json
-pathVariables:
-  - key: taskId
-    value: "3128"
-    disabled: false
-    description: ID da tarefa a ser atualizada
-    $type: |-
-      {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "value"
-        ]
-      }
 body:
   type: json
   content: |-
