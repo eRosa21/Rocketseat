@@ -18,7 +18,7 @@ def create_task_test():
     tasks.append(response_json["id"])
 
 def test_get_tasks():
-    response = requests.get(f"BASE_URL/tasks")
+    response = requests.get(f"{BASE_URL}/tasks")
     assert response.status_code == 200
     response_json = response.json()
     assert "tasks" in response_json
@@ -27,8 +27,25 @@ def test_get_tasks():
 def test_get_task():
     if tasks:
         task_id = tasks[0]
-        response = requests.get(f"BASE_URL/tasks/{task_id}")
+        response = requests.get(f"{BASE_URL}/tasks/{task_id}")
         response_json = response.json()
-        assert ta in response_json
-        assert "total_tasks" in response_json
-        
+        assert task_id == response_json["id"]
+
+def update_task():
+    if tasks:
+         task_id = tasks[0]
+         payload = {
+             "completed": False,
+             "description":"nova descrição",
+             "title": "novo titulo"
+         }
+         response = requests.put(f"{BASE_URL}/tasks/{task_id}", json = payload)
+         assert response.status_code == 200
+         response_json = response.json()
+         assert "message" in response_json
+
+def delete_task():
+    if tasks:
+        task_id = tasks[0]
+        response = requests.delete(f"{BASE_URL}/tasks/{task_id}")
+        assert response.status_code == 200
