@@ -25,9 +25,9 @@ body:
   type: json
   content: |-
     {
-      "title": "string",
+      "title": "atualizada",
       "description": "string",
-      "completed": false
+      "completed": true
     }
   $type: |-
     {
