@@ -1,6 +1,14 @@
 from flask import Flask, jsonify
+from database import db
+
 
 app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SECRET_KEY'] = 'SECRET_KEY_WEBSOCKET'
+
+
+db.init_app(app)
+
 
 @app.route("/payment/pix", methods = ["POST"])
 def payment_pix():
