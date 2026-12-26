@@ -2,6 +2,7 @@ from flask import Flask, jsonify, request,render_template
 from database import db
 from datetime import datetime, timedelta
 from payments.pix import Pix
+from db_models.payment import Payment
 
 
 app = Flask(__name__)
@@ -10,6 +11,9 @@ app.config['SECRET_KEY'] = 'SECRET_KEY_WEBSOCKET'
 
 
 db.init_app(app)
+
+with app.app_context():
+    db.create_all()
 
 
 @app.route("/payment/pix", methods = ["POST"])
@@ -40,7 +44,13 @@ def confirmation_pix():
 
 @app.route("/payment/pix/view/<int:payment_id>", methods = ["GET"])
 def pix_page(payment_id):
-    return render_template('payment.html')
+    payment = Payment.query.get(payment_id)
+    
+    if payment is None:
+        return jsonify({"message": "Pagamento não encontrado"}),404
+    
+    return render_template('payment.html',payment_id = payment.id, value = payment.value, 
+                           host ="http://127.0.0.1:5000", qrcode = payment.qr_code)
 
 @app.route("/payment_view/<int:payment_id>", methods = ["GET"])
 def view_qrcode(payment_id):
