@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request,render_template
 from database import db
 from datetime import datetime, timedelta
 from payments.pix import Pix
@@ -40,10 +40,13 @@ def confirmation_pix():
 
 @app.route("/payment/pix/view/<int:payment_id>", methods = ["GET"])
 def pix_page(payment_id):
-    return "payment pix"
+    return render_template('payment.html')
 
 @app.route("/payment_view/<int:payment_id>", methods = ["GET"])
 def view_qrcode(payment_id):
     return send_file(f'static/img{file_name}.png', mimetype='image/png')
+
+
+
 if __name__ == "__main__":
     app.run(debug=True)
