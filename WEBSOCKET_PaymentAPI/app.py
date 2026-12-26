@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request
 from database import db
 from datetime import datetime, timedelta
+from payments.pix import Pix
+
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
@@ -19,6 +21,13 @@ def payment_pix():
     
     expiration_date = datetime.now() + timedelta(minutes = 30)
     
+    pix_obj = Pix()
+    data_payment_pix = pix_obj.create_payment()
+    new_payment.bank_payment_id = data_payment_pix("bank_payment_id")
+    new_payment.qr_code = data_payment_pix("qr_code")
+    
+    
+    
     new_payment = Payment(value=data['value'], expiration_date=['expiration_date'])
     db.session.add(new_payment)
     db.session.commit()
@@ -33,5 +42,8 @@ def confirmation_pix():
 def pix_page(payment_id):
     return "payment pix"
 
+@app.route("/payment_view/<int:payment_id>", methods = ["GET"])
+def view_qrcode(payment_id):
+    return send_file(f'static/img{file_name}.png', mimetype='image/png')
 if __name__ == "__main__":
     app.run(debug=True)
