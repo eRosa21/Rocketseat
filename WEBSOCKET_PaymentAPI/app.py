@@ -64,11 +64,13 @@ def confirmation_pix():
 def pix_page(payment_id):
     payment = Payment.query.get(payment_id)
     
-    if payment is None:
-        return jsonify({"message": "Pagamento não encontrado"}),404
+    if not payment:
+        return render_template("404.html")
     
     if payment.paid == True:
-        return render_template('confirmed_payment.html')
+        return render_template('confirmed_payment.html', 
+                               payment_id = "payment.id",
+                               value = "payment.value")
     
     return render_template('payment.html',payment_id = payment.id, value = payment.value, 
                            host ="http://127.0.0.1:5000", qrcode = payment.qr_code)
@@ -77,9 +79,13 @@ def pix_page(payment_id):
 def view_qrcode(payment_id):
     return send_file(f'static/img{file_name}.png', mimetype='image/png')
 
-@socketio.on('connect', methods = [""])
+@socketio.on('connect')
 def handle_connect():
     return("Client connected to the server")
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    return("Client disconnected from the server")
 
 if __name__ == "__main__":
     socketio.run(debug=True,app)
