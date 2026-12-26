@@ -49,7 +49,7 @@ def confirmation_pix():
     
     payment = Payment.query.filter_by(bank_payment_id=data.get("bank_payment_id")).first()
     
-    if not payment:
+    if not payment or payment.paid == True:
         return jsonify("message":"Payment not found"),404
     
     if data.get("value") != payment.value:
@@ -57,7 +57,7 @@ def confirmation_pix():
     
     payment.paid = True
     db.session.commit()
-    
+    socketio.emit(f'payment-confirmed-{payment.id}')
     return jsonify({"message": "payment as been confirmed"})
 
 @app.route("/payment/pix/view/<int:payment_id>", methods = ["GET"])
@@ -66,6 +66,9 @@ def pix_page(payment_id):
     
     if payment is None:
         return jsonify({"message": "Pagamento não encontrado"}),404
+    
+    if payment.paid == True:
+        return render_template('confirmed_payment.html')
     
     return render_template('payment.html',payment_id = payment.id, value = payment.value, 
                            host ="http://127.0.0.1:5000", qrcode = payment.qr_code)
