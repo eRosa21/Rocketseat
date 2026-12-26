@@ -3,6 +3,7 @@ from database import db
 from datetime import datetime, timedelta
 from payments.pix import Pix
 from db_models.payment import Payment
+from flask_socketio import SocketIO
 
 
 app = Flask(__name__)
@@ -11,6 +12,7 @@ app.config['SECRET_KEY'] = 'SECRET_KEY_WEBSOCKET'
 
 
 db.init_app(app)
+SocketIO = SocketIO(app)
 
 with app.app_context():
     db.create_all()
@@ -40,6 +42,22 @@ def payment_pix():
 
 @app.route("/payment/pix/confirmation", methods = ["POST"])
 def confirmation_pix():
+    data = request.get.json()
+    
+    if "bank_payment_id" not in data and "value" not in data:
+        return jsonify({"message": "Invalid payment data"}),400
+    
+    payment = Payment.query.filter_by(bank_payment_id=data.get("bank_payment_id")).first()
+    
+    if not payment:
+        return jsonify("message":"Payment not found"),404
+    
+    if data.get("value") != payment.value:
+        return jsonify({"message": "Invalid payment data"}),400
+    
+    payment.paid = True
+    db.session.commit()
+    
     return jsonify({"message": "payment as been confirmed"})
 
 @app.route("/payment/pix/view/<int:payment_id>", methods = ["GET"])
@@ -56,7 +74,9 @@ def pix_page(payment_id):
 def view_qrcode(payment_id):
     return send_file(f'static/img{file_name}.png', mimetype='image/png')
 
-
+@socketio.on('connect', methods = [""])
+def handle_connect():
+    return("Client connected to the server")
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    socketio.run(debug=True,app)
