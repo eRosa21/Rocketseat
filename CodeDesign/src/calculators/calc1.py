@@ -12,7 +12,11 @@ class Calculator1:
         first_result = self.__first_process(split_number)
         second_result = self.__second_process(split_number)
         
+        final_part = first_result + second_result + split_number
+        response = self.__format_response(final_part)
         
+        return response
+    
     def __validate(self, body:Dict) -> float:
         if "number" not in body:
             raise Exception("body error")
@@ -33,3 +37,11 @@ class Calculator1:
         second_part = (first_part/5 )+ 1
         
         return second_part
+    
+    def __format_response(self,final_part: float) -> Dict:
+        return{
+            "data":{
+                "Calculator": 1,
+                "result": round(final_part,2)
+            }
+        }
